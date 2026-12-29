@@ -1,0 +1,5 @@
+finmate.db
+.secret_key
+__pycache__/
+.venv/
+api_key.txt
