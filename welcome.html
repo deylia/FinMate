@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block isi %}
+<div class="sapa tengah">
+  <h1>Atur uangmu bareng FinMate</h1>
+  <p>Lihat dulu apa saja yang bisa kamu lakukan. Masuk untuk mulai memakai.</p>
+</div>
+<div class="aksi">
+  <a class="tombol utama" href="{{ url_for('daftar') }}">Daftar gratis</a>
+  <a class="tombol" href="{{ url_for('login') }}">Masuk</a>
+</div>
+
+<h2>Contoh tampilan (bukan data asli)</h2>
+<div class="grid lihat" inert>
+  <section class="saldo">
+    <small>Saldo saat ini</small><strong>Rp465.000</strong>
+    <div class="dua">
+      <div><small>↓ Pemasukan</small><b>Rp500.000</b></div>
+      <div><small>↑ Pengeluaran</small><b>Rp35.000</b></div>
+    </div>
+  </section>
+  <section class="kartu">
+    <b>Chatbot keuangan 💬</b>
+    <div class="pesan user">Uang aku 100rb untuk seminggu</div>
+    <div class="pesan bot contoh">Makan Rp50.000, transportasi Rp20.000, kebutuhan lain Rp10.000, tabungan Rp20.000.</div>
+  </section>
+</div>
+
+<h2>Yang bisa kamu lakukan</h2>
+<div class="grid">
+  {% for ikon, judul, isi in [
+    ('💬', 'Tanya chatbot', 'Minta saran cara membagi uangmu.'),
+    ('📝', 'Catat keuangan', 'Simpan pemasukan dan pengeluaran per kategori.'),
+    ('🎯', 'Budget dan target', 'Pasang batas belanja dan pantau tabungan.'),
+    ('📊', 'Laporan', 'Lihat saldo dan pengeluaran terbesarmu.')] %}
+  <section class="kartu"><b>{{ ikon }} {{ judul }}</b><small>{{ isi }}</small></section>
+  {% endfor %}
+</div>
+{% endblock %}

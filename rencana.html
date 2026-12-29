@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block isi %}
+<h2>Budget bulan ini</h2>
+<form method="post" class="kartu">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <input type="hidden" name="aksi" value="anggaran">
+  <select name="kategori">{% for k in kategori %}<option>{{ k }}</option>{% endfor %}</select>
+  <input name="jumlah" inputmode="numeric" placeholder="Batas per bulan (Rp)" required>
+  <button>Atur batas</button>
+</form>
+{% for a in anggaran %}
+<div class="kartu">
+  <b>{{ a.kategori }}</b>
+  <progress max="{{ a.batas }}" value="{{ a.terpakai }}"></progress>
+  <small>{{ a.terpakai|rupiah }} dari {{ a.batas|rupiah }}{% if a.terpakai > a.batas %} ⚠️ melebihi batas{% endif %}</small>
+</div>
+{% endfor %}
+<h2>Target tabungan</h2>
+<form method="post" class="kartu">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <input type="hidden" name="aksi" value="target">
+  <input name="nama" placeholder="Nama target, mis. Laptop" required>
+  <input name="jumlah" inputmode="numeric" placeholder="Jumlah target (Rp)" required>
+  <button>Tambah target</button>
+</form>
+{% for x in target %}
+<div class="kartu">
+  <b>{{ x.nama }}</b>
+  <progress max="{{ x.jumlah }}" value="{{ x.terkumpul }}"></progress>
+  <small>{{ x.terkumpul|rupiah }} dari {{ x.jumlah|rupiah }}</small>
+  <form method="post" class="kirim">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <input type="hidden" name="aksi" value="nabung">
+    <input type="hidden" name="id" value="{{ x.id }}">
+    <input name="jumlah" inputmode="numeric" placeholder="Tambah tabungan (Rp)" required>
+    <button>Nabung</button>
+  </form>
+</div>
+{% endfor %}
+{% endblock %}

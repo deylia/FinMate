@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block isi %}
+<div class="obrolan" id="obrolan">
+  <div class="pesan bot">Halo {{ session.nama }}! 👋 Selamat datang di FinMate. Berapa uang yang kamu miliki saat ini?</div>
+  {% for c in riwayat %}<div class="pesan {{ c.pengirim }}">{{ c.pesan }}</div>{% endfor %}
+</div>
+<div class="saran">
+  {% for s in ['Uang aku 100rb untuk seminggu', 'beli buku 20rb', 'dapat uang 50rb', 'Berapa saldo aku?', 'Tips hemat'] %}
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <button class="chip" name="pesan" value="{{ s }}">{{ s }}</button>
+  </form>
+  {% endfor %}
+</div>
+<form method="post" class="kirim">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <input name="pesan" placeholder="Tulis pesan..." maxlength="500" autocomplete="off" required autofocus>
+  <button>Kirim</button>
+</form>
+<script>const o = document.getElementById('obrolan'); o.scrollTop = o.scrollHeight;</script>
+{% endblock %}

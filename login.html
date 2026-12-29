@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block isi %}
+<h2>{{ 'Buat akun' if daftar else 'Masuk' }}</h2>
+<form method="post" class="kartu">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  {% if daftar %}<input name="nama" placeholder="Nama kamu" required>{% endif %}
+  <input name="username" placeholder="Username" required>
+  <input name="password" type="password" placeholder="Password (min. 6 karakter)" required>
+  <button>{{ 'Daftar' if daftar else 'Masuk' }}</button>
+</form>
+<p class="tengah">
+  {% if daftar %}Sudah punya akun? <a href="{{ url_for('login') }}">Masuk</a>
+  {% else %}Belum punya akun? <a href="{{ url_for('daftar') }}">Daftar</a>{% endif %}
+</p>
+<p class="tengah"><a href="{{ url_for('dashboard') }}">← Lihat dulu fitur FinMate</a></p>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block isi %}
+<h2>Catat transaksi</h2>
+<form method="post" class="kartu">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <select name="jenis"><option value="keluar">Pengeluaran</option><option value="masuk">Pemasukan</option></select>
+  <label>Kategori (untuk pengeluaran)
+    <select name="kategori">{% for k in kategori %}<option>{{ k }}</option>{% endfor %}</select></label>
+  <input name="jumlah" inputmode="numeric" placeholder="Jumlah (Rp)" required>
+  <input name="catatan" placeholder="Catatan (opsional)" maxlength="100">
+  <button>Simpan</button>
+</form>
+<h2>Riwayat</h2>
+{% for t in data %}
+<div class="kartu baris">
+  <div><b>{{ t.kategori }}</b><small>{{ t.tanggal }} {{ t.catatan }}</small></div>
+  <span class="{{ t.jenis }}">{{ '+' if t.jenis == 'masuk' else '-' }}{{ t.jumlah|rupiah }}</span>
+  <form method="post" action="{{ url_for('hapus', tid=t.id) }}">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <button class="kecil" title="Hapus">✕</button>
+  </form>
+</div>
+{% else %}<p class="tengah">Belum ada transaksi.</p>{% endfor %}
+{% endblock %}

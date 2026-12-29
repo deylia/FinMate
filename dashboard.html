@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block isi %}
+<div class="sapa"><h1>Halo, {{ session.nama }}!</h1><p>Ini ringkasan keuanganmu.</p></div>
+<div class="grid">
+  <section class="saldo">
+    <small>Saldo saat ini</small>
+    <strong>{{ r.saldo|rupiah }}</strong>
+    <div class="dua">
+      <div><small>↓ Pemasukan</small><b>{{ r.masuk|rupiah }}</b></div>
+      <div><small>↑ Pengeluaran</small><b>{{ r.keluar|rupiah }}</b></div>
+    </div>
+    <a class="tombol" href="{{ url_for('catatan') }}">+ Catat transaksi</a>
+  </section>
+
+  <section class="kartu">
+    <b>Pengeluaran 7 hari</b>
+    <small>Total {{ total_minggu|rupiah }}</small>
+    <div class="grafik">
+      {% for hari, jml in minggu %}
+      <div title="{{ jml|rupiah }}"><div class="batang"><i style="height: {{ (100 * jml / tertinggi)|round|int }}%"></i></div><small>{{ hari }}</small></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="kartu">
+    <b>Tanya FinMate 💬</b>
+    <form method="post" action="{{ url_for('chat') }}" class="kirim">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      <input name="pesan" placeholder="Uangku 100rb, gimana aturnya?" maxlength="500" required>
+      <button>Kirim</button>
+    </form>
+  </section>
+
+  <section class="kartu">
+    <b>Target tabungan</b>
+    {% for x in target %}
+    <div><small>{{ x.nama }} · {{ x.terkumpul|rupiah }} dari {{ x.jumlah|rupiah }}</small>
+      <progress max="{{ x.jumlah }}" value="{{ x.terkumpul }}"></progress></div>
+    {% else %}<small>Belum ada target. <a href="{{ url_for('rencana') }}">Buat target</a></small>{% endfor %}
+  </section>
+
+  <section class="kartu lebar">
+    <b>Transaksi terbaru</b>
+    {% for t in terbaru %}
+    <div class="item"><div>{{ t.kategori }}<small>{{ t.tanggal }} {{ t.catatan }}</small></div>
+      <span class="{{ t.jenis }}">{{ '+' if t.jenis == 'masuk' else '-' }}{{ t.jumlah|rupiah }}</span></div>
+    {% else %}<small>Belum ada transaksi.</small>{% endfor %}
+  </section>
+</div>
+{% endblock %}

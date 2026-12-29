@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block isi %}
+<div class="saldo"><small>Saldo saat ini</small><strong>{{ r.saldo|rupiah }}</strong></div>
+<div class="kartu baris"><b>Total pemasukan</b><span class="masuk">{{ r.masuk|rupiah }}</span></div>
+<div class="kartu baris"><b>Total pengeluaran</b><span class="keluar">{{ r.keluar|rupiah }}</span></div>
+<h2>Pengeluaran terbesar</h2>
+{% for kat, jml in r.terbesar %}
+<div class="kartu">
+  <b>{{ kat }}</b>
+  <progress max="{{ r.keluar }}" value="{{ jml }}"></progress>
+  <small>{{ jml|rupiah }} ({{ (100 * jml / r.keluar)|round|int }}%)</small>
+</div>
+{% else %}<p class="tengah">Belum ada pengeluaran.</p>{% endfor %}
+{% endblock %}
